@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Branches</title>
+
+<style>
+
+/* Background */
+body{
+margin:0;
+font-family:Arial;
+
+background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+
+color:white;
+
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* Card */
+.container{
+
+text-align:center;
+
+padding:40px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,0.1);
+
+backdrop-filter:blur(10px);
+
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+
+}
+
+/* Heading */
+
+h1{
+
+font-size:40px;
+
+margin-bottom:20px;
+
+background:linear-gradient(90deg,#00f2fe,#4facfe);
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+}
+
+/* List */
+
+ul{
+
+list-style:none;
+
+padding:0;
+
+}
+
+li{
+
+font-size:22px;
+
+margin:10px;
+
+padding:10px;
+
+border-radius:10px;
+
+background:rgba(255,255,255,0.1);
+
+transition:0.3s;
+
+}
+
+li:hover{
+
+background:rgba(255,255,255,0.3);
+
+transform:scale(1.05);
+
+}
+
+/* Button */
+
+button{
+
+margin-top:20px;
+
+padding:10px 20px;
+
+border:none;
+
+border-radius:10px;
+
+font-size:18px;
+
+background:#4facfe;
+
+color:white;
+
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#00c6ff;
+
+}
+
+/* Popup */
+
+.popup{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:rgba(0,0,0,0.7);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.popup-content{
+
+background:white;
+
+color:black;
+
+padding:30px;
+
+border-radius:10px;
+
+text-align:center;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Science</h1>
+
+<ul>
+
+<li>Natural Science</li>
+
+<li>Social Science</li>
+
+<li>Applied Science</li>
+
+<li>Formal Science</li>
+
+</ul>
+
+<button onclick="changeMessage()">Tap for Science Fact</button>
+
+<p id="fact"></p>
+
+</div>
+
+<!-- Popup -->
+
+<div class="popup" id="popup">
+
+<div class="popup-content">
+
+<h2>Welcome Scientist 🔬</h2>
+
+<p>Explore the branches of science!</p>
+
+<button onclick="closePopup()">Start Learning</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* Close popup */
+
+function closePopup(){
+
+document.getElementById("popup").style.display="none";
+
+}
+
+/* Science facts */
+
+function changeMessage(){
+
+const facts=[
+
+"Physics explains the laws of the universe",
+
+"Biology studies life",
+
+"Mathematics is the language of science",
+
+"Engineering applies science to build technology"
+
+];
+
+let random=Math.floor(Math.random()*facts.length);
+
+document.getElementById("fact").innerText=facts[random];
+
+}
+
+</script>
+
+</body>
+</html>
